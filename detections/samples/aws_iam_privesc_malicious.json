@@ -1,0 +1,1 @@
+{"eventSource": "iam.amazonaws.com", "eventName": "AttachUserPolicy", "requestParameters.policyArn": "arn:aws:iam::aws:policy/AdministratorAccess", "userIdentity": "intern-user"}

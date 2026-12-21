@@ -1,0 +1,22 @@
+title: AWS IAM Privilege Escalation via Policy Attachment
+id: aws-iam-privesc-001
+status: stable
+description: >
+    Detects a user attaching a highly privileged managed policy (e.g. AdministratorAccess)
+    to themselves or another principal, a common cloud privilege-escalation technique.
+logsource:
+    category: cloudtrail
+    product: aws
+detection:
+    selection:
+        eventSource: iam.amazonaws.com
+        eventName:
+            - AttachUserPolicy
+            - AttachRolePolicy
+            - PutUserPolicy
+        requestParameters.policyArn|contains: 'AdministratorAccess'
+    condition: selection
+level: critical
+tags:
+    - attack.privilege_escalation
+    - attack.t1078.004

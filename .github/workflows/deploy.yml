@@ -1,0 +1,24 @@
+name: Deploy Detections
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate and "deploy" detections
+        run: python detectctl.py sync -d detections/sigma
+        # In production this step would call a real SIEM's API or sigma-cli
+        # to push the rules; this project stops at validation since it has
+        # no backend to deploy to. See README "What's simulated" section.

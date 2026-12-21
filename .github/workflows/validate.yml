@@ -1,0 +1,27 @@
+name: Detection Validation
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint detections
+        run: python detectctl.py lint detections/sigma
+
+      - name: Run detection tests
+        run: python run_tests.py
+
+      - name: Dry-run sync
+        run: python detectctl.py sync --dry-run -d detections/sigma

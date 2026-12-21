@@ -1,0 +1,32 @@
+[
+  {
+    "detection_file": "detections/sigma/ssh/brute_force_login.yml",
+    "input_file": "detections/samples/ssh_brute_force_malicious.json",
+    "expected_exit_code": 1
+  },
+  {
+    "detection_file": "detections/sigma/ssh/brute_force_login.yml",
+    "input_file": "detections/samples/ssh_brute_force_clean.json",
+    "expected_exit_code": 0
+  },
+  {
+    "detection_file": "detections/sigma/cicd/curl_pipe_shell.yml",
+    "input_file": "detections/samples/cicd_curl_pipe_malicious.json",
+    "expected_exit_code": 1
+  },
+  {
+    "detection_file": "detections/sigma/cicd/curl_pipe_shell.yml",
+    "input_file": "detections/samples/cicd_curl_pipe_clean.json",
+    "expected_exit_code": 0
+  },
+  {
+    "detection_file": "detections/sigma/aws/iam_privilege_escalation.yml",
+    "input_file": "detections/samples/aws_iam_privesc_malicious.json",
+    "expected_exit_code": 1
+  },
+  {
+    "detection_file": "detections/sigma/aws/iam_privilege_escalation.yml",
+    "input_file": "detections/samples/aws_iam_privesc_clean.json",
+    "expected_exit_code": 0
+  }
+]

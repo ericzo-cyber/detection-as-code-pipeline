@@ -1,0 +1,17 @@
+title: SSH Brute Force Login Attempt
+id: ssh-brute-force-001
+status: stable
+description: Detects repeated failed SSH logins from a single source, a precursor to credential compromise.
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event_type: ssh_auth
+        result: failed
+        failed_attempts|gte: 5
+    condition: selection
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110

@@ -1,0 +1,26 @@
+title: Remote Script Piped Directly Into Shell in CI Pipeline
+id: cicd-curl-pipe-001
+status: stable
+description: >
+    Detects a build step downloading a script and piping it straight into bash/sh
+    without inspection first. A common technique in supply-chain compromises
+    (e.g. malicious postinstall scripts, compromised Actions/dependencies).
+logsource:
+    category: cicd_pipeline
+    product: github_actions
+detection:
+    selection_download:
+        command|contains:
+            - 'curl'
+            - 'wget'
+    selection_pipe_shell:
+        command|contains:
+            - '| bash'
+            - '| sh'
+            - '|bash'
+            - '|sh'
+    condition: selection_download and selection_pipe_shell
+level: high
+tags:
+    - attack.initial_access
+    - attack.t1195
