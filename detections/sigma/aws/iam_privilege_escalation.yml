@@ -15,7 +15,7 @@ detection:
             - AttachRolePolicy
             - PutUserPolicy
         requestParameters.policyArn|contains: 'AdministratorAccess'
-    condition: selection
+    condition: wrong_name
 level: critical
 tags:
     - attack.privilege_escalation
